@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live from the Scene: Windsor's Vacant Bridge Homes</title>
+<style>
+  :root{
+    --red:#c8102e; --dark:#0e1116; --panel:#161b22; --line:#2a313c;
+    --text:#e9edf1; --muted:#9aa6b2; --gold:#f0c040; --blue:#1f6feb; --green:#2ea043;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Helvetica Neue',Arial,sans-serif;background:var(--dark);color:var(--text);line-height:1.55}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px 60px}
+
+  /* Top breaking-news bar */
+  .breaking{background:var(--red);display:flex;align-items:center;gap:12px;padding:10px 16px;font-weight:800;letter-spacing:.5px}
+  .breaking .live{background:#fff;color:var(--red);padding:2px 8px;border-radius:3px;font-size:12px;display:flex;align-items:center;gap:6px}
+  .dot{width:8px;height:8px;background:var(--red);border-radius:50%;animation:blink 1s infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .breaking .headline{font-size:14px;text-transform:uppercase}
+
+  /* Scrolling ticker */
+  .ticker{background:#000;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap}
+  .ticker span{display:inline-block;padding:8px 0;color:var(--gold);font-size:13px;font-weight:600;animation:scroll 26s linear infinite}
+  @keyframes scroll{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+
+  /* Hero */
+  .hero{padding:34px 0 20px;border-bottom:1px solid var(--line)}
+  .kicker{color:var(--red);font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:1px}
+  h1{font-size:34px;line-height:1.15;margin:10px 0 12px}
+  .standup{color:var(--muted);font-size:15px}
+  .standup b{color:var(--text)}
+
+  section{padding:26px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:22px;margin-bottom:6px}
+  .sub{color:var(--muted);font-size:14px;margin-bottom:16px}
+
+  /* Level-of-gov interactive */
+  .choices{display:flex;gap:10px;flex-wrap:wrap}
+  .choice{flex:1;min-width:160px;background:var(--panel);border:1px solid var(--line);color:var(--text);
+    padding:16px;border-radius:10px;cursor:pointer;font-size:16px;font-weight:700;text-align:center;transition:.15s}
+  .choice small{display:block;font-weight:400;color:var(--muted);margin-top:6px;font-size:12px}
+  .choice:hover{border-color:var(--blue);transform:translateY(-2px)}
+  .choice.wrong{border-color:var(--red);background:#2a1417}
+  .choice.right{border-color:var(--green);background:#10251a}
+  .verdict{margin-top:16px;background:var(--panel);border-left:4px solid var(--gold);padding:14px 16px;border-radius:6px;display:none}
+  .verdict.show{display:block;animation:fade .3s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+
+  /* 5 W cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;transition:.15s}
+  .card:hover{border-color:var(--blue)}
+  .card .w{color:var(--gold);font-weight:800;font-size:15px;letter-spacing:.5px}
+  .card .q{color:var(--muted);font-size:12px;margin:4px 0 0}
+  .card .a{font-size:14px;margin-top:10px;display:none}
+  .card.open .a{display:block}
+  .card .tap{color:var(--blue);font-size:12px;margin-top:8px}
+  .card.open .tap{display:none}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;text-align:center}
+  .stat .n{font-size:34px;font-weight:800;color:var(--gold)}
+  .stat .l{color:var(--muted);font-size:12px;margin-top:4px}
+
+  /* Poll */
+  .poll button{width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);color:var(--text);
+    padding:14px;border-radius:8px;margin-bottom:10px;cursor:pointer;font-size:15px;position:relative;overflow:hidden}
+  .poll button:hover{border-color:var(--blue)}
+  .poll .fill{position:absolute;left:0;top:0;height:100%;background:rgba(31,111,235,.22);width:0;transition:width .6s ease}
+  .poll .pct{float:right;color:var(--gold);font-weight:700}
+  .poll .label{position:relative;z-index:1}
+
+  .signoff{padding:26px 0;color:var(--muted);font-size:14px}
+  .signoff b{color:var(--text)}
+  footer{padding:20px 0;color:var(--muted);font-size:12px}
+  footer a{color:var(--blue);word-break:break-all}
+</style>
+</head>
+<body>
+
+<div class="breaking">
+  <span class="live"><span class="dot"></span>LIVE</span>
+  <span class="headline">Windsor West End &bull; Civic Issue Report</span>
+</div>
+<div class="ticker">
+  <span>BREAKING &nbsp;&bull;&nbsp; CITY OF WINDSOR ISSUES EMERGENCY DEMOLITION ORDERS ON 17 VACANT BRIDGE-OWNED HOMES &nbsp;&bull;&nbsp; DECADES-LONG FIGHT OVER SANDWICH PROPERTIES CONTINUES &nbsp;&bull;&nbsp; A MUNICIPAL ISSUE: PROPERTY STANDARDS, PERMITS AND CITY BYLAWS &nbsp;&bull;&nbsp; NEIGHBOURS SAY "ABOUT TIME" &nbsp;&bull;&nbsp;</span>
+</div>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="kicker">Reporting Live &bull; Sandwich, West Windsor</div>
+    <h1>The empty homes at the foot of the Ambassador Bridge are coming down</h1>
+    <p class="standup">Good evening. I'm reporting <b>live from the scene</b> in the Sandwich neighbourhood on Windsor's
+    west end, where the City of Windsor has just issued emergency demolition orders on 17 vacant, boarded-up homes owned
+    by the company that runs the Ambassador Bridge. Some of these houses are now at risk of collapsing. Stick with me and
+    we'll break down what's happening, who's responsible, and why this is a city hall story.</p>
+  </div>
+
+  <section>
+    <h2>First question from the newsroom: whose job is this?</h2>
+    <p class="sub">Before we go further, take a guess. Which level of government is in charge of this issue? Tap your answer.</p>
+    <div class="choices" id="choices">
+      <div class="choice" data-lvl="federal">Federal<small>Canada / national</small></div>
+      <div class="choice" data-lvl="provincial">Provincial<small>Ontario</small></div>
+      <div class="choice" data-lvl="municipal">Municipal<small>City of Windsor</small></div>
+    </div>
+    <div class="verdict" id="verdict"></div>
+  </section>
+
+  <section>
+    <h2>The story in five W's</h2>
+    <p class="sub">Tap each card to hear the report.</p>
+    <div class="grid" id="wgrid">
+      <div class="card"><div class="w">WHO</div><div class="q">Who's involved?</div>
+        <div class="a">The City of Windsor and the Canadian Transit Company (CTC), the company that owns and runs the Ambassador Bridge. City inspectors and the local Ward 2 councillor are the ones acting on it.</div>
+        <div class="tap">Tap to reveal &rarr;</div></div>
+      <div class="card"><div class="w">WHAT</div><div class="q">What happened?</div>
+        <div class="a">The city issued emergency demolition orders on 17 of the roughly 37 vacant homes the CTC still owns, because building inspectors say they could collapse.</div>
+        <div class="tap">Tap to reveal &rarr;</div></div>
+      <div class="card"><div class="w">WHEN</div><div class="q">When?</div>
+        <div class="a">The orders came late last month and were reported July 8, 2026. But the fight goes back decades, to the early 2000s when the CTC started buying up the properties.</div>
+        <div class="tap">Tap to reveal &rarr;</div></div>
+      <div class="card"><div class="w">WHERE</div><div class="q">Where?</div>
+        <div class="a">The Sandwich neighbourhood on the west end of Windsor, Ontario, right by the foot of the Canadian side of the bridge. The old J.L. Forster high school sits empty here too.</div>
+        <div class="tap">Tap to reveal &rarr;</div></div>
+      <div class="card"><div class="w">HOW</div><div class="q">How is it handled?</div>
+        <div class="a">Through city rules. Inspectors check the homes, the city orders the unsafe ones down, and the city controls demolition permits under its Sandwich Demolition Control Bylaw.</div>
+        <div class="tap">Tap to reveal &rarr;</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The numbers on the ground</h2>
+    <p class="sub">The scale of the decades-long standoff.</p>
+    <div class="stats" id="stats">
+      <div class="stat"><div class="n" data-to="17">0</div><div class="l">emergency demolition orders</div></div>
+      <div class="stat"><div class="n" data-to="37">0</div><div class="l">vacant homes CTC still owns</div></div>
+      <div class="stat"><div class="n" data-to="102">0</div><div class="l">demolition permits approved</div></div>
+      <div class="stat"><div class="n" data-to="6">0</div><div class="l">permits refused under the bylaw</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Why it's a municipal issue, not federal</h2>
+    <p class="sub">This is where a lot of people get it wrong. The bridge is federal. The houses are not.</p>
+    <p style="margin-bottom:12px">The Ambassador Bridge is an international border crossing, so the bridge itself, and the permit
+    for a second span, is a <b>federal</b> job. But this story isn't about the bridge. It's about empty homes that are
+    unsafe and hurting a neighbourhood. Keeping up property standards, running building inspections, and issuing demolition
+    permits inside the city are all <b>municipal</b> jobs. The rule doing the work here, the <b>Sandwich Demolition Control
+    Bylaw</b>, is a local law that Windsor city council made itself. That's the tell. When a city bylaw decides what happens,
+    you're looking at municipal government.</p>
+  </section>
+
+  <section class="poll">
+    <h2>Viewers at home: should the empty homes come down?</h2>
+    <p class="sub">Cast your vote. Results update live.</p>
+    <button data-opt="yes"><span class="fill"></span><span class="label">Yes, clear them and build new housing <span class="pct"></span></span></button>
+    <button data-opt="plan"><span class="fill"></span><span class="label">Only with an approved redevelopment plan <span class="pct"></span></span></button>
+    <button data-opt="keep"><span class="fill"></span><span class="label">No, the company should fix and keep them <span class="pct"></span></span></button>
+  </section>
+
+  <div class="signoff">
+    <p>Back to you in the studio. The unsafe homes are coming down, the city and the bridge company are still at odds over
+    the rest, and whatever gets built next on that cleared land, the decision runs through <b>city hall</b>. Reporting live
+    from Sandwich in west Windsor, and that's the latest. <b>Signing off.</b></p>
+  </div>
+
+  <footer>
+    <p><b>Source</b><br>
+    Ensing, C. (2026, July 8). <i>Ambassador Bridge company aims to demolish all its vacant Windsor, Ont., homes, old high
+    school.</i> CBC News.
+    <a href="https://www.cbc.ca/news/canada/windsor/ambassador-bridge-windsor-vacant-homes-west-end-sandwich-forster-high-school-9.7262027" target="_blank" rel="noopener">Read the article</a></p>
+  </footer>
+
+</div>
+
+<script>
+  // Level-of-government interactive
+  var verdicts = {
+    municipal: {ok:true, t:"Correct. This is MUNICIPAL. The City of Windsor inspects the homes, issues the demolition orders, and controls the permits under its own Sandwich Demolition Control Bylaw. Property standards and local bylaws are a city job."},
+    federal: {ok:false, t:"Not quite. Federal government handles the BRIDGE, because an international border crossing is a national matter. But the vacant homes and demolition orders are handled by the city. The right answer is Municipal."},
+    provincial: {ok:false, t:"Not quite. Ontario handles things like health care and education, not local property standards. Inspecting homes and issuing demolition permits is a city job. The right answer is Municipal."}
+  };
+  var answered = false;
+  document.querySelectorAll('#choices .choice').forEach(function(c){
+    c.addEventListener('click', function(){
+      if(answered) return; answered = true;
+      var v = verdicts[c.dataset.lvl];
+      c.classList.add(v.ok ? 'right' : 'wrong');
+      if(!v.ok){ document.querySelector('[data-lvl="municipal"]').classList.add('right'); }
+      var box = document.getElementById('verdict');
+      box.textContent = v.t; box.classList.add('show');
+    });
+  });
+
+  // 5 W cards
+  document.querySelectorAll('#wgrid .card').forEach(function(card){
+    card.addEventListener('click', function(){ card.classList.toggle('open'); });
+  });
+
+  // Count-up stats (trigger when scrolled into view)
+  function runStats(){
+    document.querySelectorAll('#stats .n').forEach(function(el){
+      var to = +el.dataset.to, step = Math.max(1, Math.round(to/40)), n = 0;
+      var iv = setInterval(function(){
+        n += step; if(n >= to){ n = to; clearInterval(iv); }
+        el.textContent = n;
+      }, 28);
+    });
+  }
+  var statsDone = false;
+  window.addEventListener('scroll', function(){
+    var s = document.getElementById('stats').getBoundingClientRect().top;
+    if(!statsDone && s < window.innerHeight - 60){ statsDone = true; runStats(); }
+  });
+
+  // Poll with seeded starting counts
+  var votes = {yes:41, plan:37, keep:9};
+  function paintPoll(){
+    var total = votes.yes + votes.plan + votes.keep;
+    document.querySelectorAll('.poll button').forEach(function(b){
+      var pct = Math.round(votes[b.dataset.opt]/total*100);
+      b.querySelector('.fill').style.width = pct + '%';
+      b.querySelector('.pct').textContent = pct + '%';
+    });
+  }
+  var voted = false;
+  document.querySelectorAll('.poll button').forEach(function(b){
+    b.addEventListener('click', function(){
+      if(voted) return; voted = true;
+      votes[b.dataset.opt]++; paintPoll();
+    });
+  });
+  paintPoll();
+</script>
+</body>
+</html>
